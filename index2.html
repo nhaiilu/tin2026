@@ -1,0 +1,299 @@
+<html>
+<head>
+<title>Tết Nguyên Đán Việt Nam</title>
+<meta charset="utf-8">
+<style>
+    body {
+        margin: 0;
+        font-family: "Times New Roman", Times, serif;
+        background: #f4f4f4;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+    }
+    /* BANNER */
+    .banner {
+        background: url("https://file.hstatic.net/200000275591/file/nd_1b29539169d211d769131a2853afe690_93aadfbedc9840c4ae436c869ae2d635_grande.jpg") center/cover no-repeat;
+        height: 240px;
+        color: #FFFF00;
+        text-align: center;
+        padding-top: 70px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    }
+    .banner h1 { font-size: 45px; margin: 0; }
+    .banner p { font-style: italic; font-size: 20px; }
+
+    /* MENU */
+    .menu {
+        background: #a60000;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .menu a {
+        color: #ffd966;
+        text-decoration: none;
+        padding: 15px 20px;
+        display: inline-block;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .menu a:hover { background: #800000; color: white; }
+
+    /* SECTION */
+    .section {
+        width: 90%;
+        max-width: 1100px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .section h2 {
+        text-align: center;
+        color: #a60000;
+        text-transform: uppercase;
+        font-size: 28px;
+    }
+    .line {
+        width: 80px; height: 3px;
+        background: #ffd966;
+        margin: 10px auto 30px;
+    }
+
+    /* CARDS */
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+    }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card .title {
+        background: #a60000;
+        color: #ffd966;
+        padding: 12px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .card p { padding: 15px; font-size: 15px; text-align: justify; margin: 0; flex-grow: 1; }
+
+    /* MEANING SECTION */
+    .mean { display: flex; gap: 25px; margin-bottom: 30px; align-items: center; }
+    .mean img { width: 40%; border-radius: 10px; }
+    .mean .text { width: 60%; }
+    .mean h3 { color: #a60000; margin-top: 0; font-size: 22px; }
+
+    /* COMMENT BOX */
+    .comment-box {
+        background: #fff5f5;
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #ffcccc;
+    }
+    .comment-box input, .comment-box textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-family: "Times New Roman", serif;
+        font-size: 16px;
+    }
+    .comment-box button {
+        background: #a60000;
+        color: #ffd966;
+        border: none;
+        padding: 10px 25px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    /* CUSTOM MODAL (CẢM ƠN) */
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    .modal-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        border: 4px solid #a60000;
+        max-width: 400px;
+        animation: pop 0.3s ease;
+    }
+    @keyframes pop { from { transform: scale(0.7); } to { transform: scale(1); } }
+    .modal-box h3 { color: #a60000; margin-bottom: 10px; }
+    .modal-box button {
+        background: #a60000; color: #ffd966; border: none;
+        padding: 8px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;
+    }
+
+    /* MUSIC PLAYER */
+    .music-player {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(166, 0, 0, 0.9);
+        padding: 10px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        z-index: 1000;
+        border: 1px solid #ffd966;
+    }
+    .music-player span { color: #ffd966; font-size: 13px; font-weight: bold; }
+
+    footer {
+        background: #a60000;
+        color: #ffd966;
+        text-align: center;
+        padding: 30px;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<div class="music-player">
+    <span>🎵 NHẠC TẾT </span>
+    <audio controls loop style="height: 30px; width: 180px;">
+        <source src="C:\Users\NHAI\OneDrive\Documents\html\Tết Đong Đầy.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<div id="thankYouModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>!Thông báo!</h3>
+        <p>Cảm ơn bạn đã chia sẻ cảm nghĩ về ngày Tết!</p>
+        <button onclick="closeModal()">Đóng</button>
+    </div>
+</div>
+
+<div class="banner">
+    <h1>TẾT NGUYÊN ĐÁN VIỆT NAM</h1>
+    <p>Giữ gìn bản sắc – Kết nối yêu thương</p>
+</div>
+
+<div class="menu">
+    <a href="#gioi-thieu">Giới Thiệu</a>
+    <a href="#phong-tuc">Phong Tục</a>
+    <a href="#am-thuc">Ẩm Thực</a>
+    <a href="#y-nghia">Ý Nghĩa</a>
+    <a href="#binh-luan">Bình Luận</a>
+</div>
+
+<div id="gioi-thieu" class="section">
+    <h2>Giới thiệu về Tết</h2>
+    <div class="line"></div>
+    <p style="text-align: center; font-size: 18px; font-style: italic;">
+        Tết Nguyên Đán là lễ hội truyền thống lớn nhất trong năm của người Việt Nam. Đây là điểm giao thời giữa năm cũ và năm mới, là dịp để gia đình sum họp, hướng về cội nguồn và cầu mong một năm mới bình an, vạn sự như ý.
+    </p>
+</div>
+
+<div id="phong-tuc" class="section">
+    <h2>Phong tục truyền thống</h2>
+    <div class="line"></div>
+    <div class="cards">
+        <div class="card">
+            <img src="https://bcp.cdnchinhphu.vn/thumb_w/640/334894974524682240/2024/1/28/dsc8667-1706403790839722126554.jpg">
+            <div class="title">Gói bánh chưng</div>
+            <p>Bánh chưng là món ăn quý để thờ cúng tổ tiên trong ngày Tết, thể hiện tinh thần uống nước nhớ nguồn, nhớ công sinh thành dưỡng dục to lớn như trời đất của cha mẹ. Phong tục dâng cúng và thưởng thức bánh chưng ngày Tết của người dân Việt Nam là nét văn hoá, cũng thể hiện tinh hoa ẩm thực của đất nước.</p>
+        </div>
+        <div class="card">
+            <img src="https://media.vietnamplus.vn/images/c85de7563ed347cad2bfc202c76ef767bbfbe84dc2531afdd3dddb27f278e011d8dd811651062b083ae6ea05562aaceb45b9acb0bbc131e25e02dce66c63a4af/vnp-cung-ong-cong-ong-tao4.jpg">
+            <div class="title">Cúng ông Công ông Táo</div>
+            <p>Vào ngày 23 tháng Chạp, ông Công ông Táo sẽ lên dự hội Thiên đình để báo cáo với Ngọc Hoàng những công việc của gia chủ trong năm vừa qua. Lễ cúng này là dịp để mỗi gia đình cầu mong sự ấm no, đủ đầy, yên bình trong năm mới. Ngoài ra, hoạt động này còn có ý nghĩa thờ "thần Bếp" tức là người cai quản bếp núc trong gia đình.</p>
+        </div>
+        <div class="card">
+            <img src="https://nld.mediacdn.vn/thumb_w/698/291774122806476800/2025/1/31/anh-man-hinh-2025-01-31-luc-090852-17382893668662050220516.png">
+            <div class="title">Chúc Tết – Lì xì</div>
+            <p>Lì xì ngày Tết là một nét văn hóa tốt đẹp của người Việt với mong muốn cầu chúc những điều tốt lành sẽ đến trong năm mới. Cứ sáng mùng 1 Tết, mọi người sẽ quầy quần bên gia đình để cùng nhau dùng bữa và gửi đến nhau những lời chúc ý nghĩa nhất. Ông bà, cha mẹ sẽ mừng tuổi cho con cháu và ngược lại.</p>
+        </div>
+    </div>
+</div>
+
+<div id="am-thuc" class="section">
+    <h2>Ẩm thực ngày Tết</h2>
+    <div class="line"></div>
+    <div class="cards">
+        <div class="card"><img src="https://st.download.vn/data/image/2020/11/30/Banh-chung.jpg"><div class="title">Bánh chưng</div></div>
+        <div class="card"><img src="https://file.hstatic.net/200000333181/article/thit-kho-tau-1_e1cff6f8909d46d5bae6b89f6f08a5e6.jpg"><div class="title">Thịt kho tàu</div></div>
+        <div class="card"><img src="https://putinofood.vn/wp-content/uploads/2025/12/gia-cng-c-kiu-da-mn-gin-trng-khng-hng_featured-1000x565.jpg"><div class="title">Củ Kiệu</div></div>
+    </div>
+</div>
+
+<div id="y-nghia" class="section">
+    <h2>Ý nghĩa Tết Nguyên Đán</h2>
+    <div class="line"></div>
+    <div class="mean">
+        <img src="https://media-cdn-v2.laodong.vn/storage/newsportal/2025/2/1/1457112/Tet-Mung-5.jpg">
+        <div class="text">
+            <h3>Tết sum vầy</h3>
+            <p>Tết là dịp để những người con xa quê có cơ hội về đoàn tụ, sum họp, quây quần bên gia đình cùng đón chào những điều may mắn của năm mới. Đó cũng chính là truyền thống ý nghĩa, là nét đẹp văn hóa mãi lưu truyền của dân tộc Việt Nam.</p>
+        </div>
+    </div>
+    <div class="mean">
+        <img src="https://admin.vov.gov.vn/UploadFolder/KhoTin/Images/UploadFolder/VOVVN/Images/sites/default/files/styles/large/public/2024-02/chuan_muc_tin_nguong_tho_cung_to_tien_cua_nguoi_viet.jpg">
+        <div class="text">
+            <h3>Tưởng nhớ tổ tiên</h3>
+            <p>Thờ cúng tổ tiên còn là biểu hiện của lòng hiếu thảo và nhớ đến công ơn sinh thành dưỡng dục của tiền nhân, nhớ đến cội nguồn của mình, đồng thời cũng là nền tảng cơ sở cho quan hệ gia đình.</p>
+        </div>
+    </div>
+    <div class="mean">
+        <img src="https://cdnmedia.baotintuc.vn/Upload/pTMF1jgWpbjY1m8G1xWUsg/files/2023/01/duongphomung1/chuavingnghiem.jpg">
+        <div class="text">
+            <h3>Gìn giữ văn hóa dân tộc</h3>
+            <p>Tết cổ truyền bao chứa những giá trị nhân văn, nhân bản, những nét đẹp văn hóa truyền thống dân tộc.</p>
+        </div>
+    </div>
+</div>
+
+<div id="binh-luan" class="section">
+    <h2>Góc Bình Luận</h2>
+    <div class="line"></div>
+    <div class="comment-box">
+        <form id="commentForm">
+            <input type="text" placeholder="Họ và tên của bạn..." required>
+            <textarea rows="4" placeholder="Những hoạt động của bạn trong TẾT?" required></textarea>
+            <button type="submit">Gửi ý kiến</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <b>DANH SÁCH THÀNH VIÊN</b><br>
+    KA NHÀI • TRẦN QUỐC HƯNG • KA LUY • KA THỦY • KA ANE • LÊ NGỌC THÙY VY • HOÀNG THANH THIẾT<br>
+    <b>NĂM HỌC: 2025 - 2026</b>
+</footer>
+
+<script>
+    document.getElementById('commentForm').onsubmit = function(e) {
+        e.preventDefault();
+        document.getElementById('thankYouModal').style.display = 'flex';
+        this.reset();
+    };
+    function closeModal() {
+        document.getElementById('thankYouModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
